@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nena - Anonymous Messages</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Custom Font Configuration (Playful look) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&amp;family=Quicksand:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="custom-typography">
+    body {
+      font-family: 'Quicksand', sans-serif;
+    }
+    h1, h2, .playful-text {
+      font-family: 'Fredoka', sans-serif;
+    }
+  </style>
+<style data-purpose="background-styles">
+    /* Subtle animated cool-toned gradient background */
+    .bg-pastel-gradient {
+      background: linear-gradient(-45deg, #a5b4fc, #c084fc, #818cf8, #ddd6fe);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating bubble effect for playfulness */
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      z-index: -1;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body class="bg-pastel-gradient min-h-screen flex flex-col items-center justify-start overflow-x-hidden text-gray-800">
+<!-- Floating Decoration Shapes -->
+<div class="floating-shape bg-indigo-200 w-64 h-64 top-[-50px] left-[-50px]"></div>
+<div class="floating-shape bg-purple-100 w-48 h-48 bottom-10 right-[-30px]"></div>
+<!-- BEGIN: MainContent -->
+<main class="w-full max-w-md px-6 pt-12 pb-20 flex flex-col items-center gap-8" data-purpose="home-container">
+<!-- BEGIN: GreetingSection -->
+<section class="text-center space-y-2 animate-bounce-short" data-purpose="greeting">
+<!-- Playful Greeting -->
+<h1 class="text-5xl font-bold text-white drop-shadow-md">
+        Hi Nena! 👋
+      </h1>
+<p class="text-lg font-medium text-indigo-700/80">
+        Ready for some secret messages?
+      </p>
+</section>
+<!-- END: GreetingSection -->
+<!-- BEGIN: AccountCard -->
+<section class="w-full bg-white/60 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/40 flex flex-col items-center gap-4" data-purpose="account-info">
+<!-- Profile Visual -->
+<div class="w-24 h-24 bg-gradient-to-tr from-indigo-300 to-purple-400 rounded-full border-4 border-white flex items-center justify-center text-4xl shadow-inner">
+        🎀
+      </div>
+<!-- Account Name -->
+<div class="text-center">
+<span class="text-xs uppercase tracking-widest text-gray-500 font-bold">Your Account</span>
+<h2 class="text-2xl font-bold text-gray-700">nena_sweetie</h2>
+</div>
+<!-- Message Stats Counter (Visual decoration) -->
+<div class="flex gap-4 mt-2">
+<div class="text-center px-4 py-2 bg-white/40 rounded-2xl">
+<span id="counter-total" class="block text-xl font-bold text-indigo-500">0</span>
+<span class="text-[10px] text-gray-500 font-bold uppercase">Messages</span>
+</div>
+<div class="text-center px-4 py-2 bg-white/40 rounded-2xl">
+<span id="counter-unread" class="block text-xl font-bold text-purple-500">0</span>
+<span class="text-[10px] text-gray-500 font-bold uppercase">Unread</span>
+</div>
+</div>
+</section>
+<!-- END: AccountCard -->
+<!-- BEGIN: ShareSection -->
+<section class="w-full space-y-4" data-purpose="sharing-tools">
+<div class="bg-white/90 rounded-2xl p-4 shadow-sm border border-indigo-100 text-center">
+<p class="text-sm text-gray-500 mb-2 font-semibold">Your unique link:</p>
+<code class="block bg-gray-50 p-3 rounded-lg border border-dashed border-purple-200 text-indigo-600 font-bold text-lg">
+          nena.me/nena-secret
+        </code>
+</div>
+<!-- Main Action Button -->
+<button class="w-full py-5 px-8 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-2xl text-xl font-bold shadow-lg shadow-indigo-200 active:scale-95 transition-transform flex items-center justify-center gap-3" data-purpose="share-button" id="shareBtn">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+        Share My Link
+      </button>
+<p class="text-center text-xs text-gray-500 px-8 italic">
+        Share this link on your Instagram or TikTok bio so friends can send you anonymous messages!
+      </p>
+</section>
+<!-- END: ShareSection -->
+<!-- BEGIN: RecentActivityPreview -->
+<section class="w-full mt-4" data-purpose="recent-messages-preview">
+<h3 class="text-lg font-bold text-gray-600 mb-4 px-2">Recent Vibes ✨</h3>
+<div class="space-y-3">
+<!-- Mock Message 1 -->
+<div class="bg-white/40 p-4 rounded-2xl border border-white/30 flex gap-3 items-start">
+<div class="text-xl">💌</div>
+<div>
+<p class="text-sm text-gray-700 font-medium italic">"You have the cutest style ever!! 💖"</p>
+<span class="text-[10px] text-gray-400 uppercase mt-1 block">2 hours ago</span>
+</div>
+</div>
+<!-- Mock Message 2 -->
+<div class="bg-white/40 p-4 rounded-2xl border border-white/30 flex gap-3 items-start opacity-60">
+<div class="text-xl">🤫</div>
+<div>
+<p class="text-sm text-gray-700 font-medium italic">"Tell me a secret..."</p>
+<span class="text-[10px] text-gray-400 uppercase mt-1 block">5 hours ago</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: RecentActivityPreview -->
+
+<!-- BEGIN: InboxSection -->
+<section class="w-full mt-4 hidden" id="inbox-section" data-purpose="inbox-messages">
+  <h3 class="text-lg font-bold text-gray-600 mb-4 px-2">Inbox 📥</h3>
+  <div id="inbox-list" class="space-y-3">
+    <!-- messages inserted by JS -->
+  </div>
+</section>
+<!-- END: InboxSection -->
+
+<!-- BEGIN: SettingsSection -->
+<section class="w-full mt-4 hidden" id="settings-section" data-purpose="settings">
+  <h3 class="text-lg font-bold text-gray-600 mb-4 px-2">Settings ⚙️</h3>
+  <p class="text-gray-700">Nothing to configure yet, stay tuned!</p>
+</section>
+
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: BottomNavigation -->
+<nav class="fixed bottom-0 w-full max-w-md bg-white/80 backdrop-blur-lg border-t border-white/50 flex justify-around items-center py-4 px-6 rounded-t-[32px] shadow-2xl" data-purpose="navigation">
+<button id="nav-home" class="flex flex-col items-center text-indigo-500">
+<svg class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg>
+<span class="text-[10px] font-bold mt-1">Home</span>
+</button>
+<button id="nav-inbox" class="flex flex-col items-center text-gray-400">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10px] font-bold mt-1">Inbox</span>
+</button>
+<button id="nav-settings" class="flex flex-col items-center text-gray-400">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10px] font-bold mt-1">Settings</span>
+</button>
+</nav>
+<!-- END: BottomNavigation -->
+<script data-purpose="event-handlers">
+    // Shared button feedback
+    document.getElementById('shareBtn').addEventListener('click', function() {
+      const originalContent = this.innerHTML;
+      this.innerHTML = 'Link Copied! ✨';
+      this.classList.add('scale-110');
+      setTimeout(() => {
+        this.innerHTML = originalContent;
+        this.classList.remove('scale-110');
+      }, 2000);
+
+      if (navigator.share) {
+        navigator.share({
+          title: 'Send me anonymous messages!',
+          text: 'Ask me anything or tell me something secret! 🤫',
+          url: 'https://nena.me/nena-secret',
+        }).catch(console.error);
+      }
+    });
+
+    // --- navigation logic ------------------------------------------------
+    const homeBtn = document.getElementById('nav-home');
+    const inboxBtn = document.getElementById('nav-inbox');
+    const settingsBtn = document.getElementById('nav-settings');
+    const homeSection = document.querySelector('[data-purpose="home-container"]');
+    const inboxSection = document.getElementById('inbox-section');
+    const settingsSection = document.getElementById('settings-section');
+
+    const messages = [];
+    let unreadCount = 0;
+
+    // helpers to update counters on home card
+    function updateCounters() {
+      document.getElementById('counter-total').textContent = messages.length;
+      document.getElementById('counter-unread').textContent = unreadCount;
+    }
+
+    // add a new message (could be called by a backend event)
+    function addMessage(text, time) {
+      messages.push({text, time});
+      unreadCount += 1;
+      updateCounters();
+    }
+
+    // simulate initial data arrival (comment out or remove in production)
+    // setTimeout(() => {
+    //   addMessage('You have the cutest style ever!! 💖', '2 hours ago');
+    //   addMessage('Tell me a secret...', '5 hours ago');
+    //   addMessage('Miss you so much, Nena!', '1 day ago');
+    // }, 1000);
+
+    function renderInbox() {
+      const list = document.getElementById('inbox-list');
+      list.innerHTML = '';
+      messages.forEach(msg => {
+        const item = document.createElement('div');
+        item.className = 'bg-white/40 p-4 rounded-2xl border border-white/30 flex gap-3 items-start';
+        item.innerHTML = `<div class="text-xl">💌</div><div><p class="text-sm text-gray-700 font-medium italic">"${msg.text}"</p><span class="text-[10px] text-gray-400 uppercase mt-1 block">${msg.time}</span></div>`;
+        list.appendChild(item);
+      });
+    }
+
+    function showSection(section) {
+      [homeSection, inboxSection, settingsSection].forEach(sec => {
+        sec.classList.add('hidden');
+      });
+      section.classList.remove('hidden');
+    }
+
+    homeBtn.addEventListener('click', () => {
+      showSection(homeSection);
+      homeBtn.classList.add('text-indigo-500');
+      inboxBtn.classList.remove('text-indigo-500');
+      settingsBtn.classList.remove('text-indigo-500');
+    });
+    inboxBtn.addEventListener('click', () => {
+      showSection(inboxSection);
+      inboxBtn.classList.add('text-indigo-500');
+      homeBtn.classList.remove('text-indigo-500');
+      settingsBtn.classList.remove('text-indigo-500');
+      renderInbox();
+    });
+    settingsBtn.addEventListener('click', () => {
+      showSection(settingsSection);
+      settingsBtn.classList.add('text-indigo-500');
+      homeBtn.classList.remove('text-indigo-500');
+      inboxBtn.classList.remove('text-indigo-500');
+    });
+
+    // initialize view
+    showSection(homeSection);
+  </script>
+</body></html>
