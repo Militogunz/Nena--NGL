@@ -28,6 +28,16 @@
     const form = document.getElementById('message-form');
     const status = document.getElementById('status');
 
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
     function updateCount() {
       const words = textarea.value.trim().split(/\s+/).filter(Boolean);
       countEl.textContent = words.length + ' / 70 words';
@@ -38,22 +48,40 @@
       }
     }
 
-    textarea.addEventListener('input', updateCount);
+    function showError(message) {
+      const main = document.querySelector('main');
+      main.innerHTML = `<div class="w-full max-w-md px-6 py-12 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl text-center"><h1 class="text-2xl font-bold mb-4">Link invalid</h1><p class="text-gray-700">${message}</p></div>`;
+    }
 
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const text = textarea.value.trim();
-      const words = text.split(/\s+/).filter(Boolean);
-      if (words.length === 0 || words.length > 70) return;
-      // store in localStorage
-      const messages = JSON.parse(localStorage.getItem('nena_messages') || '[]');
-      messages.push({text, time: new Date().toLocaleString(), unread: true});
-      localStorage.setItem('nena_messages', JSON.stringify(messages));
-      textarea.value = '';
-      updateCount();
-      status.classList.remove('hidden');
-      setTimeout(() => status.classList.add('hidden'), 3000);
-    });
+    function init() {
+      const token = getQueryParam('token');
+      const config = getConfig();
+
+      if (!token) {
+        showError('This link is not valid. No token provided.');
+        return;
+      }
+
+      textarea.addEventListener('input', updateCount);
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const text = textarea.value.trim();
+        const words = text.split(/\s+/).filter(Boolean);
+        if (words.length === 0 || words.length > 70) return;
+        const messages = JSON.parse(localStorage.getItem('nena_config') || '{}').messages || [];
+        messages.push({text, time: new Date().toLocaleString(), unread: true});
+        const cfg = getConfig();
+        cfg.messages = messages;
+        localStorage.setItem('nena_config', JSON.stringify(cfg));
+        textarea.value = '';
+        updateCount();
+        status.classList.remove('hidden');
+        setTimeout(() => status.classList.add('hidden'), 3000);
+      });
+    }
+
+    init();
   </script>
 </body>
 </html>

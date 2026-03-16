@@ -1,12 +1,1 @@
-{
-  "name": "nena-anonymous-messages",
-  "version": "0.1.0",
-  "description": "Static website for Nena's anonymous messages",
-  "scripts": {
-    "start": "npx serve . -l 3000",
-    "dev": "npx live-server --port=3000 --host=0.0.0.0",
-    "build": "echo \"No build step for static site\""
-  },
-  "dependencies": {},
-  "devDependencies": {}
-}
+{"name":"nena-anonymous-messages","version":"1.0.0","description":"Fullstack anonymous messaging app with Vercel serverless API + static frontend","scripts":{"dev":"vercel dev","start":"vercel dev","build":"vercel build","preview":"vercel --prod"},"type":"module","engines":{"node":"18.x"},"dependencies":{},"devDependencies":{}}
